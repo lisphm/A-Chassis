@@ -1,4 +1,4 @@
-# Weight and CG
+# Suspension
 Pertains to this code segment inside `A-Chassis Tune`:
 ```lua
 --[[Suspension]]
