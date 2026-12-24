@@ -11,9 +11,9 @@ Pertains to this code segment inside `A-Chassis Tune`:
 	Tune.RToe		= 0
 ```
 Table of Contents:
-- [FCamber/RCamber](../main/Tuning-Manual/Wheel-Alignment.md#fcamberrcamber)
-- [FCaster/RCaster](../main/Tuning-Manual/Wheel-Alignment.md#fcasterrcaster)
-- [FToe/RToe](../main/Tuning-Manual/Wheel-Alignment.md#ftoertoe)
+- [FCamber/RCamber](../Tuning-Manual/Wheel-Alignment.md#fcamberrcamber)
+- [FCaster/RCaster](../Tuning-Manual/Wheel-Alignment.md#fcasterrcaster)
+- [FToe/RToe](../Tuning-Manual/Wheel-Alignment.md#ftoertoe)
 
 
 # FCamber/RCamber
