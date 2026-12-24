@@ -29,8 +29,7 @@ Table of Contents:
 - [CGHeight](../Tuning-Manual/Weight-and-CG.md#cgheight)
 - [WBVisible](../Tuning-Manual/Weight-and-CG.md#wbvisible)
 - [GravComp](../Tuning-Manual/Weight-and-CG.md#gravcomp)
-- [FWheelWeight](../Tuning-Manual/Weight-and-CG.md#fwheelweight)
-- [RWheelWeight](../Tuning-Manual/Weight-and-CG.md#rwheelweight)
+- [FWheelWeight/RWheelWeight](../Tuning-Manual/Weight-and-CG.md#fwheelweightrwheelweight)
 - [AxleSize](../Tuning-Manual/Weight-and-CG.md#axlesize)
 - [AxleDensity](../Tuning-Manual/Weight-and-CG.md#axledensity)
 - [CustomSuspensionDensity](../Tuning-Manual/Weight-and-CG.md#customsuspensiondensity)
@@ -59,11 +58,7 @@ Table of Contents:
 ![Realtime: No](https://badgen.net/static/Realtime/No/red "This value cannot be changed in realtime and requires a full chassis initialization.")
 ![Unit: m/s^2](https://badgen.net/static/Unit/m%2Fs%5E2/red "This value is in meters per second squared.")
 ![Range: Any](https://badgen.net/static/Range/Any/yellow "This value can be any number.")
-# FWheelWeight
-![Realtime: No](https://badgen.net/static/Realtime/No/red "This value cannot be changed in realtime and requires a full chassis initialization.")
-![Unit: Kilograms](https://badgen.net/static/Unit/Kilograms/green "This value is in kilograms.")
-![Range: Any](https://badgen.net/static/Range/Any/yellow "This value can be any number.")
-# RWheelWeight
+# FWheelWeight/RWheelWeight
 ![Realtime: No](https://badgen.net/static/Realtime/No/red "This value cannot be changed in realtime and requires a full chassis initialization.")
 ![Unit: Kilograms](https://badgen.net/static/Unit/Kilograms/green "This value is in kilograms.")
 ![Range: Any](https://badgen.net/static/Range/Any/yellow "This value can be any number.")
