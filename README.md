@@ -30,6 +30,7 @@ You may also install it with the Roblox model:
 # Tuning Manual
 - [Wheel Alignment](../main/Tuning-Manual/Wheel-Alignment.md)
 - [Weight and CG](../main/Tuning-Manual/Weight-and-CG.md)
+- [Suspension](../main/Tuning-Manual/Suspension.md)
 
 # Known Issues 🪧
 *Solved issues will be marked with **SOLVED** for one update cycle*
