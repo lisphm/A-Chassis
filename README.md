@@ -27,6 +27,9 @@ You may also install it with the Roblox model:
 2. Inside a Roblox Studio place, click the Inventory
 4. Find and click the A-Chassis model to insert it into the place
 
+# Tuning Manual
+- [Wheel Alignment](../Tuning-Manual/Wheel-Alignment.md)
+
 # Known Issues 🪧
 *Solved issues will be marked with **SOLVED** for one update cycle*
 1. Entire car shifts when steering on "New" steering type
