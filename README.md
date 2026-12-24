@@ -28,7 +28,7 @@ You may also install it with the Roblox model:
 4. Find and click the A-Chassis model to insert it into the place
 
 # Tuning Manual
-- [Wheel Alignment](../Tuning-Manual/Wheel-Alignment.md)
+- [Wheel Alignment](../main/Tuning-Manual/Wheel-Alignment.md)
 
 # Known Issues 🪧
 *Solved issues will be marked with **SOLVED** for one update cycle*
