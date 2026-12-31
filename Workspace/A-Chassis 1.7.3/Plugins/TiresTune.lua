@@ -27,7 +27,7 @@ local Tune = {}
 	Tune.Haptics			= true				-- Tire slippage will activate haptics
 	Tune.AmbientTemp		= workspace:GetAttribute("GlobalTemperature") or 22
 
-	Tune.DirtBumps			= 100				-- Aggresiveness of artificial bumps in dirt-, sand-, and snow-type surfaces (0 for none)
+	Tune.DirtBumps			= 50				-- Aggresiveness of artificial bumps in dirt-, sand-, and snow-type surfaces (0 for none)
 	Tune.SandForce			= 10				-- Sand force, more means going over sand slows down the car more
 
 --[[Aesthetics]]
