@@ -10,7 +10,7 @@
 --]]
 
 local Tune = {}
---hello!
+
 --[[Misc]]
 	Tune.LoadDelay		= 3			    -- Delay before initializing chassis (in seconds)
 	Tune.AutoStart		= true		    -- Set to false if using manual ignition plugin
