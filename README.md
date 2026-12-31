@@ -1,5 +1,5 @@
 # A-Chassis 🚗
-Welcome to the official GitHub page for A-Chassis. Here, you will find the beta updates and links to the latest versions.
+Welcome to the official GitHub page for A-Chassis. Here, you will find the beta updates, links to the latest versions, and source code files.
 
 <img alt="A-Chassis 1.7" src="https://github.com/user-attachments/assets/89b080cb-1bab-4f9b-8368-bbd0acefac81" width="400px" align="right">
 
