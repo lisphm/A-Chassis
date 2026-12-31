@@ -139,9 +139,9 @@ local Tune = {}
 	Tune.RSteerDecay		= 150		-- Speed of gradient cutoff (in km/h)
 
 	-- Steering aggressiveness
+	Tune.PowerSteeringType	= "Old"		-- "New" uses AlignOrientation
+										-- "Old" uses BodyGyro
 	Tune.SteerSmoothing		= 3			-- The lower, the smoother the steering will arrive at max angle.
-	Tune.PowerSteeringType	= "New"		-- "New" uses AlignOrientation. This may cause problems.
-										-- "Old" uses BodyGyro.
 	Tune.SteerD				= 1000		-- Steering Damping (old only)
 	Tune.SteerP				= 50000		-- Steering Aggressiveness (old only)
 	Tune.SteerMaxTorque		= 20000		-- Steering Force (old only)
@@ -450,13 +450,13 @@ local Tune = {}
 
 
 --[[Realtime Tuning and Compatbility]]
-local Components = script.Parent:FindFirstChild("Components")
+local Components = game:GetService("ReplicatedStorage"):FindFirstChild("A-Chassis Components")
 if not Components then return Tune end
 
-local rtScript = Components.Value:FindFirstChild("RealtimeTuning")
+local rtScript = Components:FindFirstChild("RealtimeTuning")
 if rtScript then require(rtScript):Run(script, Tune) end
 
-local compScript = Components.Value:FindFirstChild("Compatibility")
+local compScript = Components:FindFirstChild("Compatibility")
 if compScript then return require(compScript):Proxy(Tune) end
 
 return Tune
