@@ -141,9 +141,9 @@ local Tune = {}
 	Tune.RSteerDecay		= 330		-- Speed of gradient cutoff (in km/h)
 
 	-- Steer Tuning
-	Tune.SteerSmoothing		= 2			-- The lower, the smoother the steering will arrive at max angle.
 	Tune.PowerSteeringType	= "New"		-- "New" uses AlignOrientation. This may cause problems.
 										-- "Old" uses BodyGyro.
+	Tune.SteerSmoothing		= 2			-- The lower, the smoother the steering will arrive at max angle.
 	Tune.SteerD				= 50		-- Steering Dampening
 	Tune.SteerP				= 650		-- Steering Aggressiveness
 	Tune.SteerMaxTorque		= 7000		-- Steering Force
