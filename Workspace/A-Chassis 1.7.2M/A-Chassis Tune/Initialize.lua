@@ -9,7 +9,7 @@
 	 /_/    \_\     \_____|_| |_|\__,_|___/___/_|___/
 	 Version 1.7
 --]]
-
+--hello!
 --[[START]]
 local Players = game:GetService("Players")
 script.Parent.Parent.DriveSeat.Disabled = true -- Prevents entering the bike before initialization
