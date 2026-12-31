@@ -17,8 +17,9 @@ function MiscWeld:Init(interface: ScreenGui)
 	
 	local Welder = require(script.Parent.Parent.Parent.ServerRuntime.Welder)
 	
-	local WeldTune = require(interface.WeldTune)
-	
+	local SIT_POSITION_ATTR_NAME = "SitPosition"
+	local SIT_ORIENTATION_ATTR_NAME = "SitOrientation"
+		
 	--[[
 	
 	Welder module usage:
@@ -42,10 +43,6 @@ function MiscWeld:Init(interface: ScreenGui)
 		Welder:Unanchor(model: Model | BasePart)
 			> Unanchors all of the BasePart descendants of a Model
 			> Unanchors "model" if it is a BasePart itself
-			
-	Plugin Info:
-		
-		Create your own weld functions here. Use WeldTune to access values that are unique for each vehicle.
 	
 	]]
 	
@@ -53,16 +50,14 @@ function MiscWeld:Init(interface: ScreenGui)
 	
 	local function applyOffset(child: Instance)
 		if not child:IsA("Weld") or child.Name ~= "SeatWeld" then return end
-		child.C0 = CFrame.new(WeldTune.SeatWeldPosition) * CFrame.fromEulerAngles(-math.pi/2, 0, 0) * CFrame.Angles(math.rad(WeldTune.SeatWeldOrientation.X), math.rad(WeldTune.SeatWeldOrientation.Y), math.rad(WeldTune.SeatWeldOrientation.Z))
+		local position = child.Parent:GetAttribute(SIT_POSITION_ATTR_NAME) or (child.Parent:IsA("VehicleSeat") and Vector3.new(0, -.5, 0)) or Vector3.new(0, 0.5, 0)
+		local orientation = child.Parent:GetAttribute(SIT_ORIENTATION_ATTR_NAME) or (child.Parent:IsA("VehicleSeat") and Vector3.new(13, 0, 0)) or Vector3.zero
+		child.C0 = CFrame.new(position) * CFrame.fromEulerAngles(-math.pi/2, 0, 0) * CFrame.Angles(math.rad(orientation.X), math.rad(orientation.Y), math.rad(orientation.Z))
 	end
-	
-	car.DriveSeat.ChildAdded:Connect(applyOffset)
-	
-	if WeldTune.ApplyOffsetToAllSeats then
-		for _, v: Instance in car:GetDescendants() do
-			if not v:IsA("Seat") then continue end
-			v.ChildAdded:Connect(applyOffset)
-		end
+		
+	for _, v: Seat in car:GetDescendants() do
+		if not v:IsA("Seat") and not v:IsA("VehicleSeat") then continue end
+		v.ChildAdded:Connect(applyOffset)
 	end
 end
 
