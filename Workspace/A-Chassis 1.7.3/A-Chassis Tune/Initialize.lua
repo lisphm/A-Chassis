@@ -1,3 +1,0 @@
--- @ScriptType: Script
--- @RunContext: 0
--- This script does nothing! It is a placeholder script for plugin compatibility.
