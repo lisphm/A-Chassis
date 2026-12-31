@@ -28,7 +28,7 @@ You may also install it with the Roblox model:
 2. Inside a Roblox Studio place, click the Inventory
 4. Find and click the A-Chassis model to insert it into the place
 
-## Tuning Manual
+## Tuning Manual 🔧
 - [Wheel Alignment](../main/Tuning-Manual/Wheel-Alignment.md)
 - [Weight and CG](../main/Tuning-Manual/Weight-and-CG.md)
 - [Suspension](../main/Tuning-Manual/Suspension.md)
