@@ -23,7 +23,7 @@
 		-- Installation:
 			> It is highly recommended that you place the "A-Chassis Components" folder into ReplicatedStorage.
 			> After moving "A-Chassis Components", copy from the same chassis. Avoid having a different A-Chassis Components instance for each chassis.
-			> Ensure the "A-Chassis Loader Tag" tag is added to every chassis model using A-Chassis Components, or else the vehicle will not load.
+			> Ensure the "A-Chassis" tag is added to every chassis model using A-Chassis Components, or else the vehicle will not load.
 			
 			> Everything is built-in (assembly, welding, suspension, gyros), so all you have to worry about is positioning the wheels and the seat.
 			> Body parts go in the "Body" section.
