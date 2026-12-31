@@ -172,7 +172,7 @@ function ContextMapping:EnableBinding(bindingName: string, listType: string?, ac
 end
 
 function ContextMapping:DisableBinding(bindingName: string, listType: string?, actionList: {string}?)
-	self:EnableBinding(bindingName, actionList, false)
+	self:EnableBinding(bindingName, listType, actionList, false)
 end
 
 function ContextMapping:RefreshBinding(name: string) --Applies with a Tune change	
