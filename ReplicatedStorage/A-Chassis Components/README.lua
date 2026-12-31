@@ -69,6 +69,7 @@
 	
 	[Fixes]
 		- Enabling/Disabling an InputBinding type is now a whitelist
+		- Electric-only tune settings now apply properly
 		
 	[Plugins]
 
