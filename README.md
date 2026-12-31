@@ -1,4 +1,2 @@
-# A-Chassis Beta 🐟 
-Welcome to beta branch for A-Chassis.
-
-Current Beta build: https://github.com/lisphm/A-Chassis/releases#release-v1.7.3-beta.1
+# A-Chassis Dev Branch 🐟 
+Welcome to dev branch for A-Chassis. Here, you will find the latest builds and source code files of A-Chassis. This branch updates significantly more often than the stable and beta builds in the main branch.
