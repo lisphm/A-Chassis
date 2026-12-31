@@ -14,8 +14,8 @@ local Drive = {}
 function Drive:Run(interface: ScreenGui, runContext: Enum.RunContext)
 	-- Dependencies
 	local RunService = game:GetService("RunService")
-	
-	local BUILD_VERSION = "1.7.3"
+		
+	local BUILD_VERSION = require(script.Parent.README)
 	
 	local car: Model = interface.Car.Value
 	local values: Folder = interface.Values

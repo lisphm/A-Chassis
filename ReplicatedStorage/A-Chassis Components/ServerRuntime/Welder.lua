@@ -36,18 +36,20 @@ function Welder:MakeWeld(x: BasePart, y: BasePart, type: string?, s: number?) : 
 	return W	
 end
 
-function Welder:ModelWeld(a: BasePart | Model, b: BasePart) 
+function Welder:ModelWeld(a: BasePart | Model, b: BasePart): {WeldConstraint}
+	local welds = {}
 	if a:IsA("BasePart") then 
-		self:MakeWeld(b, a) 
+		table.insert(welds, self:MakeWeld(b, a)) 
 	end 
 	for _, v in a:GetDescendants() do
 		if v:IsA("BasePart") then
-			self:MakeWeld(v, b)
+			table.insert(welds, self:MakeWeld(v, b))
 		end
 	end
+	return welds
 end
 
-function Welder:Unanchor(a: Model) 
+function Welder:Unanchor(a: Model | BasePart) 
 	if a:IsA("BasePart") then a.Anchored=false end 
 	for i, v in a:GetDescendants() do 
 		if v:IsA("BasePart") then

@@ -21,6 +21,14 @@ function TuneUpdateHandler:Init(Tune: {}, Status: {}, Units: {}, car: Model, int
 		Status._ABS = Tune.ABSEnabled and Status._ABS
 		Status._ESC = Tune.ESCEnabled and Status._ESC and Status._TCS
 		Status._CS = Tune.CSEnabled and Status._CS
+		
+		-- Update electric tune settings
+		local pullFrom = Tune.Engine and "CachedEngineSettings" or (Tune.Electric and not Tune.Engine) and "ElectricTuneSettings" or nil
+		if pullFrom then
+			for i, v in Status[pullFrom] do
+				Tune[i] = v
+			end
+		end
 	end)
 	
 	Status.driveSeat.AncestryChanged:Connect(function() 

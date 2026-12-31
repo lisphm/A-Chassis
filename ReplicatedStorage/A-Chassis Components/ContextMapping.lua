@@ -156,20 +156,23 @@ function ContextMapping:SetBinding(name: string, key: Enum.KeyCode)
 	end
 end
 
-function ContextMapping:EnableBinding(bindingName: string, enabled: boolean, ignoreActionList: {[InputAction] : boolean}?)
+function ContextMapping:EnableBinding(bindingName: string, listType: string?, actionList: {string}?, enabled: boolean?)
 	if not self.context then return end
 	
 	for _, action: InputAction in self.context:GetChildren() do
-		if ignoreActionList and ignoreActionList[action] then continue end
+		if listType and actionList then
+			local isActionInList = table.find(actionList, action.Name) ~= nil
+			if (listType == "Include" and not isActionInList) or (listType == "Exclude" and isActionInList) then continue end
+		end
 		for _, binding: InputBinding in action:GetChildren() do
 			if binding.Name ~= bindingName then continue end
-			binding.Type = enabled and Enum.InputBindingType.Automatic or Enum.InputBindingType.Scriptable
+			binding.Type = (enabled == true or enabled == nil) and Enum.InputBindingType.Automatic or Enum.InputBindingType.Scriptable
 		end
 	end
 end
 
-function ContextMapping:DisableBinding(bindingName: string, ignoreActionList: {[InputAction] : boolean}?)
-	self:EnableBinding(bindingName, false, ignoreActionList)
+function ContextMapping:DisableBinding(bindingName: string, listType: string?, actionList: {string}?)
+	self:EnableBinding(bindingName, actionList, false)
 end
 
 function ContextMapping:RefreshBinding(name: string) --Applies with a Tune change	

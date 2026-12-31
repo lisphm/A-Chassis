@@ -17,7 +17,7 @@ local RealtimeTuning = {}
 
 function RealtimeTuning:Run(target: ModuleScript, Tune: {})
 	local OGTune = {}
-	
+
 	local function update(i)
 		if Tune[i] == nil then return end
 		if OGTune[i] == nil then

@@ -97,18 +97,12 @@ function ControlsHandler:Init(Tune: {}, Status: {}, interface: ScreenGui)
 	end)
 
 	-- Toggle mouse steer
-	local ignoreActionList = {
-		[context.ToggleMouseDrive] = true,
-		[context.ToggleTransMode] = true,
-		[context.ToggleTCS] = true,
-		[context.ToggleABS] = true,
-		[context.ToggleCS] = true,
-	}
+	local includeActions = {"Brake", "Clutch", "MouseSteer", "PBrake", "Shift", "Steer", "Throttle"}
 	context.ToggleMouseDrive.Pressed:Connect(function()
 		Status._MSteer = not Status._MSteer
-		ContextMapping:EnableBinding("Mouse", Status._MSteer, ignoreActionList)
-		ContextMapping:EnableBinding("Keyboard", not Status._MSteer, ignoreActionList)
-		ContextMapping:EnableBinding("Keyboard2", not Status._MSteer, ignoreActionList)
+		ContextMapping:EnableBinding("Mouse", "Include", includeActions, Status._MSteer)
+		ContextMapping:EnableBinding("Keyboard", "Include", includeActions, not Status._MSteer)
+		ContextMapping:EnableBinding("Keyboard2", "Include", includeActions, not Status._MSteer)
 
 		-- TODO: remove when UIS is phased out
 		Status._GSteerT = 0

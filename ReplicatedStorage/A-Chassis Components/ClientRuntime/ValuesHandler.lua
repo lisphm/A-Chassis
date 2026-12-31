@@ -127,7 +127,30 @@ function ValuesHandler:Init(car: Model, values: Folder, interface: ScreenGui, Tu
 	Status.wDRatio = 0
 
 	Status.Wheels = {}
-	Status.Drive = {}	
+	Status.Drive = {}
+	
+	-- Cache and handle electric tune changes
+	Status.ElectricTuneSettings = {
+		Redline = Tune.E_Redline,
+		PeakRPM = Tune.E_Redline,
+		Turbochargers = 0,
+		Superchargers = 0,
+		Clutch = false,
+		IdleDamping = 0,
+		IdlePadding = 0,
+		IdleRPM = 0 ,
+		IdleThrottle = 0,
+		ClutchType = "Clutch" ,
+		AutoShiftType = "DCT",
+	}
+	
+	Status.CachedEngineSettings = {}
+	for i, v in Status.ElectricTuneSettings do
+		Status.CachedEngineSettings[i] = Tune[i]
+		if Tune.Electric and not Tune.Engine then
+			Tune[i] = v
+		end
+	end
 	
 	-- Value instances caching
 	local OutputInstances = {

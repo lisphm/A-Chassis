@@ -9,14 +9,12 @@
 	
 	Version 1.7
 --]]
-
-
 local Initialize = {}
 
 function Initialize:LoadCar(car: Model)
 	if not car or car:GetAttribute("Loaded") then return end
 	
-	local BUILD_VERSION = "1.7.3"
+	local BUILD_VERSION = require(script.Parent.README)
 	
 	car:SetAttribute("Loaded", true)
 	
@@ -39,7 +37,7 @@ function Initialize:LoadCar(car: Model)
 	local serverAuthorityMode = workspace.AuthorityMode == Enum.AuthorityMode.Server
 	
 	local isBike = Tune.TireCylinders ~= nil
-	
+		
 	-- Create interface
 	local interface = script.Parent["A-Chassis Interface"]:Clone()
 	interface.Parent = car["A-Chassis Tune"]
@@ -217,7 +215,7 @@ function Initialize:LoadCar(car: Model)
 		arm.CustomPhysicalProperties = PhysicalProperties.new(math.clamp(Tune.AxleDensity, 0.01, 100), 0, 0, 100, 100)
 		arm.TopSurface = Enum.SurfaceType.Smooth
 		arm.BottomSurface = Enum.SurfaceType.Smooth
-		arm.Transparency = .5
+		arm.Transparency = 1
 		arm.Parent = v
 
 		--Create Wheel Spindle
@@ -718,10 +716,12 @@ function Initialize:LoadCar(car: Model)
 	--[[Finalize Chassis]]	
 	task.wait()
 
-	--Misc Weld
-	for _, v in car["A-Chassis Tune"].Initialize:GetChildren() do
-		if not v:IsA("ModuleScript") or v.Name == "README" then continue end
-		require(v)
+	--Load Initialize Modules
+	if car["A-Chassis Tune"]:FindFirstChild("Initialize") then
+		for _, v in car["A-Chassis Tune"].Initialize:GetChildren() do
+			if not v:IsA("ModuleScript") then continue end
+			require(v)
+		end
 	end
 
 	--Weld Body
@@ -732,31 +732,31 @@ function Initialize:LoadCar(car: Model)
 	task.wait()
 
 	--Initialize server scripts and plugin context
-	local plugins = car.Plugins :: Folder
-	local pluginComponents = script.Parent.Plugins :: Folder
-	local pluginConfig = plugins.EnabledPlugins :: Configuration
-
+	local newRM = script.PlaceholderREADME:Clone()
+	newRM.Name = "README"
+	newRM.Parent = car["A-Chassis Tune"]
+	
 	local context = script.Parent.ACInputContext:Clone()
 	context.Parent = interface
 	
-	local function initRemote(v)
+	local plugins = car.Plugins :: Folder
+	local pluginComponents = script.Parent.Plugins :: Folder
+	local pluginConfig = plugins.EnabledPlugins :: Configuration
+	
+	local function handlePluginChildren(v)
 		for _, a in v:GetChildren() do
-			if not a:IsA("BaseRemoteEvent") and not a:IsA("RemoteFunction") then continue end
-			a.Parent = car
-			for _, b in a:GetChildren() do
-				if b:IsA("Script") then b.Enabled = true end
+			if a:IsA("BaseRemoteEvent") or a:IsA("RemoteFunction") then
+				local b = a:Clone()
+				b.Parent = car
+			elseif a:IsA("GuiObject") then
+				local b = a:Clone()
+				b.Parent = interface
 			end
 		end
 	end
 
 	for _, v in plugins:GetChildren() do
-		for _, a in v:GetChildren() do
-			if not a:IsA("BaseRemoteEvent") and not a:IsA("RemoteFunction") then continue end
-			a.Parent = car
-			for _, b in a:GetChildren() do
-				if b:IsA("Script") then b.Enabled = true end
-			end
-		end
+		handlePluginChildren(v)
 		v.Parent = interface
 	end
 	
@@ -766,19 +766,11 @@ function Initialize:LoadCar(car: Model)
 		local p = pluginComponents:FindFirstChild(pluginName) :: Folder
 		if not p then warn("Plugin "..pluginName.." was in Tune.Plugins.EnabledPlugins attributes, but was not found in Components.Plugins!") continue end
 		
-		for _, a in p:GetChildren() do
-			if a:IsA("BaseRemoteEvent") or a:IsA("RemoteFunction") then
-				local b = a:Clone()
-				b.Parent = car
-			elseif a:IsA("GuiObject") then
-				local b = a:Clone()
-				b.Parent = interface
-			end
-		end
+		handlePluginChildren(p)
 		
 		local serverModule = p:FindFirstChild("Server")		
 		if serverModule then
-			task.spawn(function()
+			task.defer(function()
 				require(serverModule):Init(interface)
 			end)
 		end
@@ -791,7 +783,7 @@ function Initialize:LoadCar(car: Model)
 	for i, v in Tune.Controls do
 		ContextMapping:SetBinding(i, v)
 	end
-	ContextMapping:DisableBinding("Mouse", {[context.ToggleMouseDrive] = true})
+	ContextMapping:DisableBinding("Mouse", "Exclude", {"ToggleMouseDrive"})
 
 	--Shutdown function
 	local function shutdown(player)
