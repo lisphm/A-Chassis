@@ -1,4 +1,4 @@
-# A-Chassis Beta Fish 🚗
+# A-Chassis Beta 🐟 
 Welcome to the official GitHub page for A-Chassis. In this branch, you will find solely beta updates.
 
 <img alt="A-Chassis 1.7" src="https://github.com/user-attachments/assets/89b080cb-1bab-4f9b-8368-bbd0acefac81" width="400px" align="right">
