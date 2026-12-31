@@ -18,7 +18,7 @@ A-Chassis is a free, open-source chassis kit on Roblox. It is set to provide a b
 
 If you would like to contribute to the chassis, or if you need help with the chassis, you can check out [our Discord server](https://discord.gg/P2WXGe3U7E).
 
-# Installation 📦
+## Installation 📦
 Installing A-Chassis from this page is a simple process:
 1. Download the `.rbxm` file from the [Releases](https://github.com/lisphm/A-Chassis/releases) page. You can find previous versions here as well
 2. Copy the `.rbxm` file into a place in Roblox Studio
@@ -28,12 +28,12 @@ You may also install it with the Roblox model:
 2. Inside a Roblox Studio place, click the Inventory
 4. Find and click the A-Chassis model to insert it into the place
 
-# Tuning Manual
+## Tuning Manual
 - [Wheel Alignment](../main/Tuning-Manual/Wheel-Alignment.md)
 - [Weight and CG](../main/Tuning-Manual/Weight-and-CG.md)
 - [Suspension](../main/Tuning-Manual/Suspension.md)
 
-# Known Issues 🪧
+## Known Issues 🪧
 *Solved issues will be marked with **SOLVED** for one update cycle*
 1. Entire car shifts when steering on "New" steering type
 2. Bike animation breaks layered clothing
